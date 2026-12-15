@@ -1,0 +1,71 @@
+USE tienda;
+
+INSERT INTO clientes (nombre, email, ciudad, fecha_registro) VALUES
+('Lucía Fernández', 'lucia.fernandez@mail.com', 'Buenos Aires', '2024-01-15'),
+('Martín Gómez', 'martin.gomez@mail.com', 'Córdoba', '2024-02-03'),
+('Sofía Rodríguez', 'sofia.rodriguez@mail.com', 'Rosario', '2024-02-20'),
+('Diego Pérez', 'diego.perez@mail.com', 'Buenos Aires', '2024-03-11'),
+('Valentina López', 'valentina.lopez@mail.com', 'Mendoza', '2024-04-05'),
+('Joaquín Díaz', 'joaquin.diaz@mail.com', 'La Plata', '2024-05-18'),
+('Camila Torres', 'camila.torres@mail.com', 'Buenos Aires', '2024-06-22'),
+('Nicolás Ruiz', 'nicolas.ruiz@mail.com', 'Córdoba', '2024-08-09'),
+('Julieta Sosa', 'julieta.sosa@mail.com', 'Rosario', '2024-09-14'),
+('Tomás Acosta', 'tomas.acosta@mail.com', 'Mendoza', '2024-11-02');
+
+INSERT INTO productos (nombre, categoria, precio, stock) VALUES
+('Gaseosa cola 2.25L', 'Bebidas', 2500.00, 80),
+('Agua mineral 1.5L', 'Bebidas', 1200.00, 120),
+('Cerveza lata 473ml', 'Bebidas', 1800.00, 6),
+('Papas fritas 150g', 'Snacks', 2200.00, 45),
+('Alfajor triple', 'Snacks', 1500.00, 60),
+('Galletitas dulces', 'Snacks', 1700.00, 4),
+('Yerba mate 1kg', 'Almacén', 6500.00, 35),
+('Fideos 500g', 'Almacén', 1400.00, 90),
+('Aceite girasol 900ml', 'Almacén', 3800.00, 8),
+('Detergente 750ml', 'Limpieza', 2900.00, 25),
+('Lavandina 1L', 'Limpieza', 1300.00, 40),
+('Papel higiénico x4', 'Limpieza', 3500.00, 3);
+
+INSERT INTO ventas (id_cliente, fecha) VALUES
+(1, '2025-01-10'),
+(2, '2025-01-18'),
+(3, '2025-02-05'),
+(1, '2025-02-14'),
+(4, '2025-03-02'),
+(5, '2025-03-20'),
+(2, '2025-04-08'),
+(6, '2025-05-12'),
+(7, '2025-06-01'),
+(1, '2025-07-15'),
+(3, '2025-08-22'),
+(8, '2025-09-09'),
+(4, '2025-10-17'),
+(9, '2025-11-03'),
+(1, '2025-12-05');
+
+INSERT INTO detalle_ventas (id_venta, id_producto, cantidad, precio_unitario) VALUES
+(1, 1, 2, 2500.00),
+(1, 5, 3, 1500.00),
+(2, 7, 1, 6500.00),
+(2, 8, 2, 1400.00),
+(3, 3, 6, 1800.00),
+(3, 4, 2, 2200.00),
+(4, 2, 4, 1200.00),
+(4, 9, 1, 3800.00),
+(5, 10, 2, 2900.00),
+(5, 11, 1, 1300.00),
+(6, 1, 3, 2500.00),
+(6, 6, 2, 1700.00),
+(7, 7, 2, 6500.00),
+(8, 5, 5, 1500.00),
+(8, 4, 1, 2200.00),
+(9, 12, 2, 3500.00),
+(10, 1, 1, 2500.00),
+(10, 8, 3, 1400.00),
+(11, 9, 2, 3800.00),
+(12, 3, 4, 1800.00),
+(13, 7, 1, 6500.00),
+(13, 10, 1, 2900.00),
+(14, 2, 6, 1200.00),
+(15, 5, 4, 1500.00),
+(15, 1, 2, 2500.00);
