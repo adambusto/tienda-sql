@@ -109,10 +109,10 @@ ORDER BY total_gastado DESC
 LIMIT 5;
 
 
--- =====================================================
+-- =====================================================================
 -- CONSULTA 9: Facturación por categoría y su porcentaje sobre el total
 -- Pregunta de negocio: ¿qué categorías aportan más a las ventas?
--- =====================================================
+-- ====================================================================
 WITH ventas_categoria AS (
     SELECT
         p.categoria,
@@ -129,10 +129,10 @@ FROM ventas_categoria
 ORDER BY total DESC;
 
 
--- =====================================================
+-- =====================================================================
 -- CONSULTA 10: Evolución mensual con variación y acumulado
 -- Pregunta de negocio: ¿cada mes vendimos más o menos que el anterior?
--- =====================================================
+-- ====================================================================
 WITH ventas_mensuales AS (
     SELECT
         DATE_FORMAT(v.fecha, '%Y-%m') AS mes,
