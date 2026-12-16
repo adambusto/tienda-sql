@@ -107,3 +107,46 @@ JOIN detalle_ventas d ON d.id_venta = v.id_venta
 GROUP BY c.id_cliente, c.nombre
 ORDER BY total_gastado DESC
 LIMIT 5;
+
+
+-- =====================================================
+-- CONSULTA 9: Facturación por categoría y su porcentaje sobre el total
+-- Pregunta de negocio: ¿qué categorías aportan más a las ventas?
+-- =====================================================
+WITH ventas_categoria AS (
+    SELECT
+        p.categoria,
+        SUM(d.cantidad * d.precio_unitario) AS total
+    FROM detalle_ventas d
+    JOIN productos p ON p.id_producto = d.id_producto
+    GROUP BY p.categoria
+)
+SELECT
+    categoria,
+    total,
+    ROUND(total * 100 / SUM(total) OVER (), 1) AS porcentaje_del_total
+FROM ventas_categoria
+ORDER BY total DESC;
+
+
+-- =====================================================
+-- CONSULTA 10: Evolución mensual con variación y acumulado
+-- Pregunta de negocio: ¿cada mes vendimos más o menos que el anterior?
+-- =====================================================
+WITH ventas_mensuales AS (
+    SELECT
+        DATE_FORMAT(v.fecha, '%Y-%m') AS mes,
+        SUM(d.cantidad * d.precio_unitario) AS total
+    FROM ventas v
+    JOIN detalle_ventas d ON d.id_venta = v.id_venta
+    GROUP BY DATE_FORMAT(v.fecha, '%Y-%m')
+)
+SELECT
+    mes,
+    total,
+    LAG(total) OVER (ORDER BY mes) AS mes_anterior,
+    ROUND((total - LAG(total) OVER (ORDER BY mes)) * 100
+          / LAG(total) OVER (ORDER BY mes), 1) AS variacion_pct,
+    SUM(total) OVER (ORDER BY mes) AS acumulado
+FROM ventas_mensuales
+ORDER BY mes;
